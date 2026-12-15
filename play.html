@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Играть и поддержка — Xenoras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
+        <span>Xenoras</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link active" href="play.html">Играть и поддержка</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="card border xs-card overflow-hidden mb-4">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-5 position-relative" style="min-height: 190px;">
+            <img
+              src="assets/xs-banner.png"
+              alt="Мир сервера Xenoras"
+              class="w-100 h-100 object-fit-cover"
+              style="filter: brightness(0.65) saturate(1.1);"
+              onerror="this.src='assets/xs-logo.png'; this.classList.add('p-4', 'object-fit-contain');"
+            />
+          </div>
+          <div class="col-md-7 p-4 p-lg-5">
+            <span class="badge xs-badge mb-2">Подключение и помощь</span>
+            <h1 class="h2 fw-bold mb-2">Как зайти на Xenoras</h1>
+            <p class="xs-muted mb-3">
+              Копируйте адрес сервера в один клик, следуйте инструкции для входа и напишите администрации, если столкнулись с проблемой или хотите предложить идею.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge xs-badge">Java Edition</span>
+              <span class="badge xs-badge">Свой мир и суд</span>
+              <span class="badge xs-badge">Быстрый старт</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card border xs-card p-4 mb-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="small xs-muted">Адрес подключения</span>
+              <span class="badge xs-badge">IP + Порт</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded border mb-2" style="border-color: var(--xs-border) !important; background: rgba(12, 7, 22, 0.55);">
+              <code id="serverIpText" class="fs-5 fw-semibold text-light user-select-all">191.217.211.75:20026</code>
+              <button type="button" class="btn btn-primary btn-sm px-3" id="copyIpBtn">Скопировать IP</button>
+            </div>
+            <div id="copyIpStatus" class="small xs-muted" aria-live="polite">Нажмите кнопку, чтобы скопировать адрес в буфер обмена.</div>
+          </div>
+
+          <div class="card border xs-card p-4">
+            <h2 class="h5 fw-bold mb-3">Шаги для входа</h2>
+            <div class="d-flex flex-column gap-3 small">
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge xs-badge rounded-pill px-2 py-1">1</span>
+                <div class="xs-muted">
+                  <div class="fw-semibold text-light">Откройте сетевую игру</div>
+                  Запустите клиент Minecraft и перейдите в раздел «Сетевая игра».
+                </div>
+              </div>
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge xs-badge rounded-pill px-2 py-1">2</span>
+                <div class="xs-muted">
+                  <div class="fw-semibold text-light">Добавьте сервер</div>
+                  Нажмите «Добавить сервер» и вставьте <strong class="text-light">191.217.211.75:20026</strong>.
+                </div>
+              </div>
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge xs-badge rounded-pill px-2 py-1">3</span>
+                <div class="xs-muted">
+                  <div class="fw-semibold text-light">Проверьте регламент</div>
+                  Перед игрой загляните в <a href="rules.html" class="link-light text-decoration-underline">правила сервера</a>, чтобы не поймать бан или спорную ситуацию.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card border xs-card p-4 h-100">
+            <h2 class="h5 fw-bold mb-1">Поддержка и обратная связь</h2>
+            <p class="xs-muted small mb-4">
+              Опишите вопрос по входу, спорный момент или предложение — форма проверит поля и подготовит обращение.
+            </p>
+
+            <form id="supportForm" novalidate>
+              <div class="mb-3">
+                <label for="playerNick" class="form-label small fw-semibold">Ваш ник в игре</label>
+                <input type="text" id="playerNick" class="form-control" placeholder="Например, PecaArtem" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="supportTopic" class="form-label small fw-semibold">Тема обращения</label>
+                <select id="supportTopic" class="form-select">
+                  <option value="Вход на сервер">Вход на сервер</option>
+                  <option value="Вопрос по правилам">Вопрос по правилам</option>
+                  <option value="Идея или предложение">Идея или предложение</option>
+                  <option value="Другое">Другое</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="supportMessage" class="form-label small fw-semibold">Сообщение</label>
+                <textarea id="supportMessage" rows="4" class="form-control" placeholder="Коротко напишите, что случилось или что хотите предложить..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary px-4">Отправить обращение</button>
+              <div id="supportFeedback" class="small mt-3 d-none" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-auto small xs-muted">
+    <div class="container">Xenoras</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

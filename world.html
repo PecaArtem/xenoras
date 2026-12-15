@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мир и новости — Xenoras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
+        <span>Xenoras</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link active" href="world.html">Мир и новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link" href="play.html">Играть и поддержка</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="mb-4">
+        <span class="badge xs-badge mb-2">Карта и хроника сервера</span>
+        <h1 class="h2 fw-bold mb-2">Мир и новости Xenoras</h1>
+        <p class="xs-muted mb-0">
+          Нейтральные территории сервера, постройки и базы игроков, а также свежие обновления, ивенты и победители конкурсов.
+        </p>
+      </div>
+
+      <section class="mb-5">
+        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+          <h2 class="h4 fw-bold mb-0">Нейтральные территории</h2>
+          <span class="small xs-muted">Любые изменения внешнего вида согласуются с администрацией</span>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+          <div class="col">
+            <div class="card border xs-card h-100 overflow-hidden">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/spawn.png"
+                  alt="Спавн Xenoras"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4">
+                <span class="badge xs-badge mb-2">Нейтральная территория</span>
+                <h3 class="h6 fw-bold">Спавн</h3>
+                <p class="xs-muted small mb-0">
+                  Точка первого появления на сервере, откуда начинается знакомство с миром Xenoras.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card border xs-card h-100 overflow-hidden">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/hub.png"
+                  alt="Хаб Xenoras"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4">
+                <span class="badge xs-badge mb-2">Нейтральная территория</span>
+                <h3 class="h6 fw-bold">Хаб</h3>
+                <p class="xs-muted small mb-0">
+                  Узловая площадка навигации и переходов между ключевыми местами и активностями сервера.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card border xs-card h-100 overflow-hidden">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/trade.png"
+                  alt="Торговая зона Xenoras"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4">
+                <span class="badge xs-badge mb-2">Нейтральная территория</span>
+                <h3 class="h6 fw-bold">Торговая зона</h3>
+                <p class="xs-muted small mb-0">
+                  Общественное пространство для обмена ресурсами, сделок и торговли между игроками.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card border xs-card h-100 overflow-hidden">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/public.png"
+                  alt="Общественная зона Xenoras"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4">
+                <span class="badge xs-badge mb-2">Нейтральная территория</span>
+                <h3 class="h6 fw-bold">Общественная зона</h3>
+                <p class="xs-muted small mb-0">
+                  Общая территория для встреч и событий — любые изменения внешнего вида уточняются у администрации.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+          <h2 class="h4 fw-bold mb-0">Постройки и базы игроков</h2>
+          <span class="small xs-muted">Весь мир, постройки и прогресс игроков сохранены при обновлении</span>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card border xs-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="h6 fw-bold mb-0">Базы, поселения и маршруты</h3>
+                <span class="badge xs-badge">Игроки</span>
+              </div>
+              <p class="xs-muted small mb-3">
+                Игроки строят личные базы, поселения и интересные места по всему миру Xenoras, отмечая территории и делясь координатами для обходов и прогулок.
+              </p>
+              <ul class="xs-muted small mb-0 ps-3 d-flex flex-column gap-1">
+                <li>Свободные участки занимаются так, чтобы постройки не мешали соседям.</li>
+                <li>Границы и правила территории обозначаются табличками, блоками или ландшафтом.</li>
+                <li>Блэклист или вайтлист виден перед входом и дублируется в аду.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border xs-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="h6 fw-bold mb-0">Фермы, механизмы и порядок</h3>
+                <span class="badge xs-badge">Мир</span>
+              </div>
+              <p class="xs-muted small mb-3">
+                Постройки и фермы игроков развивают экономику и быт, но должны работать стабильно и в рамках общих правил сервера.
+              </p>
+              <ul class="xs-muted small mb-0 ps-3 d-flex flex-column gap-1">
+                <li>Механизмы и фермы не должны сажать стабильность работы сервера.</li>
+                <li>Спорные моменты по территориям и конфликтам решаются через внутриигровой суд.</li>
+                <li>
+                  Идеи и предложения принимаются в канале
+                  <a
+                    href="https://discord.com/channels/722482619517763665/993086392785707078"
+                    target="_blank"
+                    rel="noopener"
+                    class="link-light text-decoration-underline"
+                  >〡💡〡𝐏𝐋𝐀𝐘𝐄𝐑𝐒-𝐈𝐃𝐄𝐀𝐒</a>
+                  <span class="xs-muted">(нужен вход/регистрация в Discord)</span>.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+          <h2 class="h4 fw-bold mb-0">Новости, ивенты и победители</h2>
+          <span class="small xs-muted">Нажмите на скриншот, чтобы открыть крупнее</span>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card border xs-card h-100 overflow-hidden d-flex flex-column">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/news-update-1.png"
+                  alt="Большое обновление Xenoras на Paper 26.3"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge xs-badge">Большое обновление</span>
+                  <span class="small xs-muted">09.12.2026 • Paper 26.3</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Переход на Paper 26.3 и обновление систем</h3>
+                <p class="xs-muted small mb-3">
+                  После технических работ Xenoras перешёл на Paper 26.3 с сохранением мира, построек и прогресса игроков. Обновлены датапаки, система достижений, русификация сообщений, чат, TAB, MOTD и приглашение в Discord для игроков вне белого списка.
+                </p>
+                <div class="small fw-semibold text-light mb-1">Обновлённые плагины:</div>
+                <p class="xs-muted small mb-3">
+                  Simple Voice Chat, CustomDiscs, ClickVillagers, Emotecraft, CoreProtect, BreweryX, GSit, PlayerParticles, HeadDrop, а также системы авторизации, наказаний и скинов.
+                </p>
+                <div class="small xs-muted mt-auto d-flex flex-column gap-1">
+                  <div>
+                    Канал идей:
+                    <a
+                      href="https://discord.com/channels/722482619517763665/993086392785707078"
+                      target="_blank"
+                      rel="noopener"
+                      class="link-light text-decoration-underline"
+                    >〡💡〡𝐏𝐋𝐀𝐘𝐄𝐑𝐒-𝐈𝐃𝐄𝐀𝐒</a>
+                    <span class="xs-muted">(требуется регистрация/вход в Discord)</span>
+                  </div>
+                  <div>
+                    Telegram: <a href="https://t.me/XenorasServer" target="_blank" rel="noopener" class="link-light text-decoration-underline">t.me/XenorasServer</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border xs-card h-100 overflow-hidden d-flex flex-column">
+              <div id="walkCarousel" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-inner">
+                  <div class="carousel-item active">
+                    <img src="assets/news-walk-1.png" alt="База игрока  _mrVorobey_" class="d-block w-100 h-auto xs-zoomable" onerror="this.closest('.carousel-item').remove();" />
+                  </div>
+                  <div class="carousel-item">
+                    <img src="assets/news-walk-2.png" alt="База игрока WaterNori" class="d-block w-100 h-auto xs-zoomable" onerror="this.closest('.carousel-item').remove();" />
+                  </div>
+                  <div class="carousel-item">
+                    <img src="assets/news-walk-3.png" alt="База игроков lumiku и BadIm" class="d-block w-100 h-auto xs-zoomable" onerror="this.closest('.carousel-item').remove();" />
+                  </div>
+                  <div class="carousel-item">
+                    <img src="assets/news-walk-4.png" alt="База Империи Войт" class="d-block w-100 h-auto xs-zoomable" onerror="this.closest('.carousel-item').remove();" />
+                  </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#walkCarousel" data-bs-slide="prev" aria-label="Предыдущее фото">
+                  <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#walkCarousel" data-bs-slide="next" aria-label="Следующее фото">
+                  <span class="carousel-control-next-icon"></span>
+                </button>
+              </div>
+
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge xs-badge">Обход баз и прогулка</span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="walkCounter" class="badge xs-badge">Фото 1 / 4</span>
+                    <span class="small xs-muted">12.12.2026</span>
+                  </div>
+                </div>
+                <h3 class="h5 fw-bold mb-2">«Прогулка по Xenoras» и капсула времени</h3>
+                <p class="xs-muted small mb-3">
+                  Анонсированный 11 декабря «Обход баз» прошёл 12 декабря в 20:00 по МСК в формате «Прогулки по Xenoras» — совместного маршрута по базам и памятным местам игроков с финалом у капсулы времени Xenoras.
+                </p>
+                <ul class="xs-muted small mb-3 ps-3 d-flex flex-column gap-1">
+                  <li>Маршрут собирался по заявкам игроков с никами, базами и координатами интересных точек.</li>
+                  <li>В конце вечера открыли капсулу времени Xenoras на память об истории проекта.</li>
+                </ul>
+                <div class="d-flex gap-2 mt-auto">
+                  <button type="button" class="btn btn-outline-light btn-sm" data-bs-target="#walkCarousel" data-bs-slide="prev">← Предыдущий скрин</button>
+                  <button type="button" class="btn btn-outline-light btn-sm" data-bs-target="#walkCarousel" data-bs-slide="next">Следующий скрин →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border xs-card h-100 overflow-hidden d-flex flex-column">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/news-art.png"
+                  alt="Победитель конкурса Ксенорас глазами художника"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge xs-badge">Победитель конкурса</span>
+                  <span class="small xs-muted">27.10.2024 • Тёма Тема</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">«Ксенорас глазами художника»</h3>
+                <p class="xs-muted small mb-2">
+                  Итоги конкурса рисунков по серверу вместе с комментариями жюри в ветке. Призы выданы в течение двух дней после объявления результатов.
+                </p>
+                <div class="small xs-muted mt-auto">
+                  Победитель: <span class="text-light fw-semibold">_mrVorobey_</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border xs-card h-100 overflow-hidden d-flex flex-column">
+              <div class="xs-full-img-wrap">
+                <img
+                  src="assets/news-halloween.png"
+                  alt="Победитель конкурса Хеллоуинского скина — Василёк"
+                  class="w-100 h-auto d-block xs-zoomable"
+                  onerror="this.parentElement.remove();"
+                />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge xs-badge">Победитель скинов</span>
+                  <span class="small xs-muted">04.11.2025 • Лури</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Лучший Хеллоуинский скин</h3>
+                <p class="xs-muted small mb-2">
+                  Победитель голосования (10 голосов из 21) — <strong class="text-light">Василёк</strong>. Награда: доступ к <strong class="text-light">PlayerParticles</strong>.
+                </p>
+                <div class="small xs-muted mt-auto">
+                  Победитель: <span class="text-light fw-semibold">Василёк</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content xs-card border">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h6 fw-bold" id="imagePreviewTitle">Просмотр скриншота</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-2 text-center">
+          <img id="imagePreviewTarget" src="" alt="" class="img-fluid rounded" style="max-height: 80vh;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-top py-3 mt-auto small xs-muted">
+    <div class="container">Xenoras</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Правила — Xenoras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
+        <span>Xenoras</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
+          <li class="nav-item"><a class="nav-link active" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link" href="play.html">Играть и поддержка</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="mb-4">
+        <span class="badge xs-badge mb-2">Регламент Xenoras</span>
+        <h1 class="h2 fw-bold mb-2">Правила сервера</h1>
+        <p class="xs-muted mb-0">
+          Администрация имеет право изменять сроки блокировок как в большую, так и в меньшую сторону. Пожалуйста, помните, что решения администрации являются окончательными и обязательными для выполнения.
+        </p>
+      </div>
+
+<div class="row g-4">
+        <div class="col-12">
+          <div class="card border p-3 xs-card">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-7">
+                <input type="search" id="ruleSearch" class="form-control" placeholder="Поиск по правилам: X-Ray, чат, суд, PvP..." />
+              </div>
+              <div class="col-md-5 d-flex flex-wrap gap-2 justify-content-md-end">
+                <button type="button" class="btn btn-outline-light btn-sm" id="expandAllRules">Развернуть всё</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="collapseAllRules">Свернуть всё</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="accordion" id="rulesAcc">
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#r1">
+                  1. Читы
+                </button>
+              </h2>
+              <div id="r1" class="accordion-collapse collapse show" >
+                <div class="accordion-body xs-muted small">
+                  <p>
+                    Любые сторонние программы или модификации, предоставляющие преимущества перед другими игроками, рассматриваются как читы.
+                  </p>
+                  <ul class="list-unstyled mb-3">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">1.1 Эксплоиты</div>
+                      <div>Могут нарушать работу сервера и/или предоставлять игроку возможности, близкие к возможностям администратора.</div>
+                      <span class="badge text-bg-danger mt-1">Блокировка вашего аккаунта навсегда</span>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">1.2 Тяжёлые читы</div>
+                      <div>Предоставляют явное преимущество (спидхак, килл-аура, ЕСП, флай, полёт на элитрах без фейерверков и другие).</div>
+                      <span class="badge text-bg-warning mt-1">Блокировка вашего аккаунта от 90 дней</span>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">1.3 X-Ray</div>
+                      <div>Даёт возможность видеть ценные ресурсы через блоки.</div>
+                      <span class="badge text-bg-warning mt-1">Блокировка вашего аккаунта от 30 дней + очистка инвентаря, эндер-честа и всех сундуков на вашей базе</span>
+                    </li>
+                  </ul>
+                  <p class="mb-0">
+                    Если вы затрудняетесь с определением того, что является читом, а что нет, рекомендуется обращаться к администрации сервера.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r2">
+                  2. Чат
+                </button>
+              </h2>
+              <div id="r2" class="accordion-collapse collapse" >
+                <div class="accordion-body xs-muted small">
+                  <p>
+                    Помимо нижеуказанных правил существуют нормы морали и этики, которых мы настоятельно советуем придерживаться. Этот раздел относится как к Discord-каналу, так и к чату в Minecraft.
+                  </p>
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">2.1 Спам</div>
+                      <div>Повторяющееся или массовое отправление однотипных сообщений (спам репортами). Если администратор посчитает, что их было отправлено достаточно, — вы получите мут от 1 минуты.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">2.2 Реклама сторонних сервисов или продуктов без соответствующих разрешений</div>
+                      <div>Если вы недавно на сервере — бан навсегда. В ином случае решение принимают админы, заметившие рекламу.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">2.3.1 Отношение к игрокам на сервере</div>
+                      <div>Все межличностные конфликты решаются через внутриигровой суд.</div>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">2.3.2 Отношение к игрокам в соц. сетях</div>
+                      <div>Если игрок нарушает 1 раз, то он предупреждается. Повторное нарушение — мут от 1 часа.</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r3">
+                  3. Гриферство
+                </button>
+              </h2>
+              <div id="r3" class="accordion-collapse collapse" >
+                <div class="accordion-body xs-muted small">
+                  <p>
+                    Это преднамеренное вредительство другим игрокам, чтобы испортить игровой процесс.
+                  </p>
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">3.1 Гриферство</div>
+                      <span class="badge text-bg-warning mt-1">Блокировка вашего аккаунта от 3 дней</span>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">3.2 «Умышленный троллинг»</div>
+                      <div>Троллинг должен вызывать эмоции и контент, а не желание навсегда удалить игру. Если троллинг перешёл в конфликт, то он решается через внутриигровой суд.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">3.3 Лаг-машины / DDoS сервера</div>
+                      <div>Любой целенаправленный вред и препятствие работе сервера.</div>
+                      <span class="badge text-bg-warning mt-1">Блокировка вашего аккаунта от 30 дней</span>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">3.3.1 Механизмы или фермы игроков вредят стабильной работе сервера</div>
+                      <div>Администрация имеет право потребовать от игроков ограничить/устранить проблему.</div>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">3.4 Использование багов</div>
+                      <div>1-е нарушение — предупреждение, злоупотребление — бан в зависимости от бага.</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r4">
+                  4. Территории
+                </button>
+              </h2>
+              <div id="r4" class="accordion-collapse collapse" >
+                <div class="accordion-body xs-muted small">
+                  <p>
+                    Вы можете занимать любую свободную территорию после того, как убедитесь, что ваши постройки не будут мешать соседям. Обозначить свою территорию можно табличками, блоками, географическими особенностями местности.
+                  </p>
+                  <div class="border rounded p-3 mb-3">
+                    <div class="fw-semibold text-light mb-1">Нейтральные территории</div>
+                    <div>
+                      Они представляют собой общественные места, такие как СПАВН, ХАБ, Торговая Зона, ХайперЛупы, Общественная Зона. Как-то манипулировать с нейтральными территориями в плане внешнего вида и т. п. — просьба уточнять у администрации.
+                    </div>
+                  </div>
+                  <ul class="list-unstyled mb-3">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">4.1 Правила</div>
+                      <div>Правила вашей территории должны быть легко читаемыми и понятными.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">4.1.1 Соответствие общим правилам</div>
+                      <div>Правила не противоречат общим правилам сервера и не разрешают то, что запрещено. Администрация имеет право потребовать изменение правил.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">4.1.2 Нарушение правил территории</div>
+                      <div>Следует обращаться в игровой суд.</div>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">4.2 Блэклист / Вайтлист</div>
+                      <div>Он должен быть виден перед входом на территорию, продублирован в аду.</div>
+                    </li>
+                  </ul>
+                  <p class="mb-0">
+                    Чтобы зарегистрировать и указать свои правила, напишите одному из администраторов в личные сообщения.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r5">
+                  5. Кодекс чести
+                </button>
+              </h2>
+              <div id="r5" class="accordion-collapse collapse" >
+                <div class="accordion-body xs-muted small">
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">5.1 Взаимное согласие</div>
+                      <div>Все бои должны проводиться по взаимному согласию.</div>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">5.2 Запрет лёгких читов в PvP</div>
+                      <div>Запрещается использовать лёгкие читы, дающие преимущество в PvP.</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item xs-rule-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r6">
+                  6. Другое
+                </button>
+              </h2>
+              <div id="r6" class="accordion-collapse collapse" >
+                <div class="accordion-body xs-muted small">
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">6.1 Откаты</div>
+                      <div>Возможны только после репорта о нарушении и наказания нарушителя. Для отката необходимо предоставить доказательства, что проблемы были вызваны грифом или из-за ошибки на сервере.</div>
+                    </li>
+                    <li class="mb-3">
+                      <div class="fw-semibold text-light">6.2 Откат инвентаря</div>
+                      <div>Возможен, если вы готовы предоставить доказательство, что проблема была в сервере и потеря инвентаря была только из-за него. В других же случаях вы с большой вероятностью получите отказ.</div>
+                    </li>
+                    <li>
+                      <div class="fw-semibold text-light">6.3 Твинки при блокировке</div>
+                      <div>Блокировка запрещает вам заводить на сервере другие аккаунты.</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <p id="noRulesMsg" class="xs-muted mt-3 d-none">По вашему запросу ничего не найдено.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-auto small xs-muted">
+    <div class="container">Xenoras</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

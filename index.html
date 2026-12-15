@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xenoras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
+        <span>Xenoras</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link" href="play.html">Играть и поддержка</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    <section class="xs-hero border-bottom position-relative overflow-hidden">
+      <div id="heroBgCarousel" class="carousel slide carousel-fade xs-hero-bg" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-inner h-100">
+          <div class="carousel-item active h-100">
+            <img src="assets/screen-1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="assets/screen-2.jpg" class="d-block w-100 h-100 object-fit-cover" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="assets/screen-3.jpg" class="d-block w-100 h-100 object-fit-cover" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="assets/screen-4.jpg" class="d-block w-100 h-100 object-fit-cover" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="carousel-item h-100">
+            <img src="assets/screen-5.jpg" class="d-block w-100 h-100 object-fit-cover" alt="" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+
+    <div class="xs-hero-overlay"></div>
+
+      <div class="container position-relative py-5">
+        <div class="row align-items-center g-4 py-4">
+          <div class="col-lg-7">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="xs-avatar-frame">
+                <img src="assets/xs-logo.png" alt="Аватар Xenoras" class="xs-avatar-img" onerror="this.style.display='none'" />
+              </div>
+              <div>
+                <span class="badge xs-badge mb-2">Больше, чем просто Minecraft</span>
+                <h1 class="display-4 fw-bold mb-0">Xenoras</h1>
+              </div>
+            </div>
+
+            <p class="xs-muted fs-5 mb-4">
+              Сообщество долгосрочного выживания, строительства и совместных проектов.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="play.html" class="btn btn-primary btn-lg">Начать играть</a>
+              <a href="https://discord.com/invite/JNZ2eQw" class="btn btn-outline-light btn-lg">Discord</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card border p-4 xs-card">
+              <h2 class="h5 mb-3">Статус сервера</h2>
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="xs-muted">IP-адрес</span>
+                <span>191.217.211.75:20026</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom">
+                <span class="xs-muted">Версия</span>
+                <span id="server-version">Не указана</span>
+              </div>
+              <div class="d-flex justify-content-between pt-2">
+                <span class="xs-muted">Онлайн</span>
+                <span id="online-count">Загрузка...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <h2 class="h3 fw-bold mb-4">О проекте</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card border h-100 p-3 xs-card">
+              <h3 class="h6">Долгое выживание</h3>
+              <p class="xs-muted small mb-0">Развитие мира и построек без спешки.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border h-100 p-3 xs-card">
+              <h3 class="h6">Совместные проекты</h3>
+              <p class="xs-muted small mb-0">Строительство, экономика и события игроков.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border h-100 p-3 xs-card">
+              <h3 class="h6">Сообщество</h3>
+              <p class="xs-muted small mb-0">Общение, идеи и поддержка участников.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top py-3 mt-auto small xs-muted">
+    <div class="container">Xenoras</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
