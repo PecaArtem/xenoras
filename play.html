@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Играть и поддержка — Xenoras</title>
+  <title>Играть и заявка — Xenoras</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -23,7 +23,7 @@
           <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
           <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
           <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
-          <li class="nav-item"><a class="nav-link active" href="play.html">Играть и поддержка</a></li>
+          <li class="nav-item"><a class="nav-link active" href="play.html">Играть и заявка</a></li>
         </ul>
       </div>
     </div>
@@ -43,22 +43,23 @@
             />
           </div>
           <div class="col-md-7 p-4 p-lg-5">
-            <span class="badge xs-badge mb-2">Подключение и помощь</span>
+            <span class="badge xs-badge mb-2">Подключение и вайтлист</span>
             <h1 class="h2 fw-bold mb-2">Как зайти на Xenoras</h1>
             <p class="xs-muted mb-3">
-              Копируйте адрес сервера в один клик, следуйте инструкции для входа и напишите администрации, если столкнулись с проблемой или хотите предложить идею.
+              Копируйте адрес сервера в один клик, заполните короткую анкету на вступление, и заявка автоматически уйдёт администрации в Telegram.
             </p>
             <div class="d-flex flex-wrap gap-2">
               <span class="badge xs-badge">Java Edition</span>
               <span class="badge xs-badge">Свой мир и суд</span>
-              <span class="badge xs-badge">Быстрый старт</span>
+              <span class="badge xs-badge">Заявка через TG</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="row g-4">
-        <div class="col-lg-6">
+        <!-- Левая колонка: IP, шаги и техподдержка -->
+        <div class="col-lg-5">
           <div class="card border xs-card p-4 mb-4">
             <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
               <span class="small xs-muted">Адрес подключения</span>
@@ -71,21 +72,21 @@
             <div id="copyIpStatus" class="small xs-muted" aria-live="polite">Нажмите кнопку, чтобы скопировать адрес в буфер обмена.</div>
           </div>
 
-          <div class="card border xs-card p-4">
+          <div class="card border xs-card p-4 mb-4">
             <h2 class="h5 fw-bold mb-3">Шаги для входа</h2>
             <div class="d-flex flex-column gap-3 small">
               <div class="d-flex gap-3 align-items-start">
                 <span class="badge xs-badge rounded-pill px-2 py-1">1</span>
                 <div class="xs-muted">
-                  <div class="fw-semibold text-light">Откройте сетевую игру</div>
-                  Запустите клиент Minecraft и перейдите в раздел «Сетевая игра».
+                  <div class="fw-semibold text-light">Заполните анкету справа</div>
+                  После отправки администрация проверит заявку в Telegram и добавит ник в вайтлист.
                 </div>
               </div>
               <div class="d-flex gap-3 align-items-start">
                 <span class="badge xs-badge rounded-pill px-2 py-1">2</span>
                 <div class="xs-muted">
                   <div class="fw-semibold text-light">Добавьте сервер</div>
-                  Нажмите «Добавить сервер» и вставьте <strong class="text-light">191.217.211.75:20026</strong>.
+                  В «Сетевой игре» нажмите «Добавить сервер» и вставьте <strong class="text-light">191.217.211.75:20026</strong>.
                 </div>
               </div>
               <div class="d-flex gap-3 align-items-start">
@@ -97,38 +98,62 @@
               </div>
             </div>
           </div>
+
+          <div class="card border xs-card p-4">
+            <h2 class="h6 fw-bold mb-2">Техническая поддержка</h2>
+            <p class="xs-muted small mb-3">
+              Если возникли проблемы со входом, доступом к серверу или нужно срочно связаться с администрацией — напишите напрямую.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://t.me/xenoras_apply_bot" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm px-3">Telegram</a>
+              <a href="https://discord.com/channels/722482619517763665/993086392785707078" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm px-3">Discord</a>
+            </div>
+          </div>
         </div>
 
-        <div class="col-lg-6">
+        <!-- Правая колонка: Анкета на вступление -->
+        <div class="col-lg-7">
           <div class="card border xs-card p-4 h-100">
-            <h2 class="h5 fw-bold mb-1">Поддержка и обратная связь</h2>
+            <h2 class="h5 fw-bold mb-1">Анкета на вступление</h2>
             <p class="xs-muted small mb-4">
-              Опишите вопрос по входу, спорный момент или предложение — форма проверит поля и подготовит обращение.
+              Заполните поля ниже — заявка отправится на рассмотрение администрации через Telegram-бота.
             </p>
 
-            <form id="supportForm" novalidate>
-              <div class="mb-3">
-                <label for="playerNick" class="form-label small fw-semibold">Ваш ник в игре</label>
-                <input type="text" id="playerNick" class="form-control" placeholder="Например, PecaArtem" required />
+            <form id="applyForm" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label for="applyNick" class="form-label small fw-semibold">Ник в Minecraft *</label>
+                  <input type="text" id="applyNick" class="form-control" placeholder="Например, PecaArtem" required />
+                </div>
+                <div class="col-sm-6">
+                  <label for="applyName" class="form-label small fw-semibold">Как вас зовут *</label>
+                  <input type="text" id="applyName" class="form-control" placeholder="Имя" required />
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-4">
+                  <label for="applyAge" class="form-label small fw-semibold">Возраст *</label>
+                  <input type="number" id="applyAge" class="form-control" min="8" max="99" placeholder="Например, 18" required />
+                </div>
+                <div class="col-sm-8">
+                  <label for="applyContact" class="form-label small fw-semibold">Discord или Telegram для связи *</label>
+                  <input type="text" id="applyContact" class="form-control" placeholder="@username или discord_tag" required />
+                </div>
               </div>
 
               <div class="mb-3">
-                <label for="supportTopic" class="form-label small fw-semibold">Тема обращения</label>
-                <select id="supportTopic" class="form-select">
-                  <option value="Вход на сервер">Вход на сервер</option>
-                  <option value="Вопрос по правилам">Вопрос по правилам</option>
-                  <option value="Идея или предложение">Идея или предложение</option>
-                  <option value="Другое">Другое</option>
-                </select>
+                <label for="applySource" class="form-label small fw-semibold">Откуда узнали о проекте? *</label>
+                <input type="text" id="applySource" class="form-control" placeholder="Друзья, TikTok, YouTube, мониторинг..." required />
               </div>
 
-              <div class="mb-3">
-                <label for="supportMessage" class="form-label small fw-semibold">Сообщение</label>
-                <textarea id="supportMessage" rows="4" class="form-control" placeholder="Коротко напишите, что случилось или что хотите предложить..." required></textarea>
+              <div class="mb-4">
+                <label for="applyAbout" class="form-label small fw-semibold">Кратко о себе *</label>
+                <textarea id="applyAbout" rows="4" class="form-control" placeholder="Чем любите заниматься в Minecraft, чего ждёте от сервера..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary px-4">Отправить обращение</button>
-              <div id="supportFeedback" class="small mt-3 d-none" role="status"></div>
+              <button type="submit" class="btn btn-primary px-4" id="applySubmitBtn">Отправить заявку</button>
+              <div id="applyFeedback" class="small mt-3 d-none" role="status"></div>
             </form>
           </div>
         </div>

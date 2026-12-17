@@ -93,52 +93,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-const supportForm = document.getElementById('supportForm');
-const supportFeedback = document.getElementById('supportFeedback');
+  const applyForm = document.getElementById('applyForm');
+  const applyFeedback = document.getElementById('applyFeedback');
+  const applySubmitBtn = document.getElementById('applySubmitBtn');
 
-function showFeedback(text, isError = false) {
-  if (!supportFeedback) return;
-  supportFeedback.textContent = text;
-  supportFeedback.classList.remove('d-none', 'text-success', 'text-danger');
-  supportFeedback.classList.add(isError ? 'text-danger' : 'text-success');
-}
+  function showApplyFeedback(text, isError = false) {
+    if (!applyFeedback) return;
+    applyFeedback.textContent = text;
+    applyFeedback.classList.remove('d-none', 'text-success', 'text-danger');
+    applyFeedback.classList.add(isError ? 'text-danger' : 'text-success');
+  }
 
-if (supportForm) {
-  supportForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  if (applyForm) {
+    applyForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-    const nick = document.getElementById('playerNick')?.value.trim() || '';
-    const topic = document.getElementById('supportTopic')?.value || 'Другое';
-    const message = document.getElementById('supportMessage')?.value.trim() || '';
+      const nickname = document.getElementById('applyNick')?.value.trim() || '';
+      const name = document.getElementById('applyName')?.value.trim() || '';
+      const age = document.getElementById('applyAge')?.value.trim() || '';
+      const contact = document.getElementById('applyContact')?.value.trim() || '';
+      const source = document.getElementById('applySource')?.value.trim() || '';
+      const about = document.getElementById('applyAbout')?.value.trim() || '';
 
-    if (!nick || !message) {
-      showFeedback('Заполните ник и текст сообщения.', true);
-      return;
-    }
-
-    showFeedback('Отправляем обращение...');
-
-    try {
-      const response = await fetch('http://localhost:3000/api/support', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nick, topic, message }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.ok) {
-        showFeedback('Обращение отправлено в Telegram.');
-        supportForm.reset();
-      } else {
-        showFeedback(data.error || 'Ошибка при отправке.', true);
+      if (!nickname || !name || !age || !contact || !source || !about) {
+        showApplyFeedback('Пожалуйста, заполните все обязательные поля анкеты.', true);
+        return;
       }
-    } catch (error) {
-      console.error('Ошибка подключения к бэкенду:', error);
-      showFeedback('Не удалось достучаться до бэкенда. Проверь, запущен ли node index.js.', true);
-    }
-  });
-}
+
+      if (applySubmitBtn) applySubmitBtn.disabled = true;
+      showApplyFeedback('Отправляем заявку...');
+
+      try {
+        const response = await fetch('http://92.6.181.239:3000/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nickname, name, age, contact, source, about }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.ok) {
+          showApplyFeedback('Заявка отправлена! Администрация рассмотрит её в ближайшее время.');
+          applyForm.reset();
+        } else {
+          showApplyFeedback(data.error || 'Ошибка при отправке заявки.', true);
+        }
+      } catch (error) {
+        console.error('Ошибка подключения к бэкенду:', error);
+        showApplyFeedback('Не удалось связаться с сервером заявок. Попробуйте позже или напишите в техподдержку.', true);
+      } finally {
+        if (applySubmitBtn) applySubmitBtn.disabled = false;
+      }
+    });
+  }
 
   const walkCarousel = document.getElementById('walkCarousel');
   const walkCounter = document.getElementById('walkCounter');
