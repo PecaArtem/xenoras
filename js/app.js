@@ -93,34 +93,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const supportForm = document.getElementById('supportForm');
-  const supportFeedback = document.getElementById('supportFeedback');
+const supportForm = document.getElementById('supportForm');
+const supportFeedback = document.getElementById('supportFeedback');
 
-  if (supportForm && supportFeedback) {
-    supportForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+function showFeedback(text, isError = false) {
+  if (!supportFeedback) return;
+  supportFeedback.textContent = text;
+  supportFeedback.classList.remove('d-none', 'text-success', 'text-danger');
+  supportFeedback.classList.add(isError ? 'text-danger' : 'text-success');
+}
 
-      const nickInput = document.getElementById('playerNick');
-      const topicSelect = document.getElementById('supportTopic');
-      const messageInput = document.getElementById('supportMessage');
+if (supportForm) {
+  supportForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-      const nick = nickInput ? nickInput.value.trim() : '';
-      const topic = topicSelect ? topicSelect.value : 'Обращение';
-      const message = messageInput ? messageInput.value.trim() : '';
+    const nick = document.getElementById('playerNick')?.value.trim() || '';
+    const topic = document.getElementById('supportTopic')?.value || 'Другое';
+    const message = document.getElementById('supportMessage')?.value.trim() || '';
 
-      supportFeedback.classList.remove('d-none', 'text-success', 'text-danger');
+    if (!nick || !message) {
+      showFeedback('Заполните ник и текст сообщения.', true);
+      return;
+    }
 
-      if (!nick || !message) {
-        supportFeedback.textContent = 'Заполните ник и текст сообщения.';
-        supportFeedback.classList.add('text-danger');
-        return;
+    showFeedback('Отправляем обращение...');
+
+    try {
+      const response = await fetch('http://localhost:3000/api/support', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nick, topic, message }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.ok) {
+        showFeedback('Обращение отправлено в Telegram.');
+        supportForm.reset();
+      } else {
+        showFeedback(data.error || 'Ошибка при отправке.', true);
       }
-
-      supportFeedback.textContent = `Обращение по теме «${topic}» от игрока ${nick} подготовлено.`;
-      supportFeedback.classList.add('text-success');
-      supportForm.reset();
-    });
-  }
+    } catch (error) {
+      console.error('Ошибка подключения к бэкенду:', error);
+      showFeedback('Не удалось достучаться до бэкенда. Проверь, запущен ли node index.js.', true);
+    }
+  });
+}
 
   const walkCarousel = document.getElementById('walkCarousel');
   const walkCounter = document.getElementById('walkCounter');
