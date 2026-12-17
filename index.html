@@ -15,13 +15,23 @@
         <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
         <span>Xenoras</span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
+      <button
+        class="navbar-toggler xs-burger border-0 shadow-none"
+        type="button"
+        id="burgerBtn"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Открыть меню"
+      >
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
       </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
-          <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
+      <div class="xs-mobile-nav d-lg-flex align-items-lg-center ms-lg-auto" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto gap-2 gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="cities.html">Города</a></li>
           <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
           <li class="nav-item"><a class="nav-link" href="play.html">Играть и заявка</a></li>
         </ul>
@@ -51,44 +61,102 @@
         </div>
       </div>
 
-    <div class="xs-hero-overlay"></div>
+      <div class="xs-hero-overlay"></div>
 
-      <div class="container position-relative py-5">
-        <div class="row align-items-center g-4 py-4">
-          <div class="col-lg-7">
-            <div class="d-flex align-items-center gap-3 mb-4">
-              <div class="xs-avatar-frame">
-                <img src="assets/xs-logo.png" alt="Аватар Xenoras" class="xs-avatar-img" onerror="this.style.display='none'" />
+      <div class="container position-relative py-4">
+        <div class="row align-items-start g-4">
+          <div class="col-lg-6 d-flex flex-column gap-4">
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                <h1 class="display-3 fw-bold mb-0">Xenoras</h1>
+                <div class="xs-xeno-head-box d-flex flex-column align-items-center justify-content-center" title="КХЛОО">
+                  <img
+                    src="assets/xeno-head.png"
+                    alt="КХЛОО"
+                    class="xs-xeno-head-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  />
+                  <span class="xs-xeno-head-fallback small fw-bold">КХЛОО</span>
+                </div>
               </div>
-              <div>
-                <span class="badge xs-badge mb-2">Больше, чем просто Minecraft</span>
-                <h1 class="display-4 fw-bold mb-0">Xenoras</h1>
+
+              <p class="xs-muted fs-5 mb-3">
+                Сообщество долгосрочного выживания, строительства и совместных проектов.
+              </p>
+
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <a href="play.html" class="btn btn-primary btn-lg">Начать играть</a>
+                <a href="https://discord.com/invite/JNZ2eQw" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">Discord</a>
+                <a href="https://t.me/XenorasServer" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-3" aria-label="Telegram">TG</a>
+                <a href="https://discord.com/invite/JNZ2eQw" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-3" aria-label="Discord">DS</a>
               </div>
             </div>
 
-            <p class="xs-muted fs-5 mb-4">
-              Сообщество долгосрочного выживания, строительства и совместных проектов.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="play.html" class="btn btn-primary btn-lg">Начать играть</a>
-              <a href="https://discord.com/invite/JNZ2eQw" class="btn btn-outline-light btn-lg">Discord</a>
+            <div class="card border xs-card p-3">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="small fw-semibold">Чат сервера</span>
+                <span class="badge xs-badge">MC</span>
+              </div>
+
+              <div id="mcChatLog" class="xs-mc-chat p-3 rounded mb-2">
+                <div class="xs-mc-line d-flex align-items-center gap-2">
+                  <span class="xs-mc-sq"></span>
+                  <span class="xs-mc-time">[--:--]</span>
+                  <span class="xs-mc-sender">[Сервер]</span>
+                  <span class="xs-mc-text">НИЧЕГО</span>
+                </div>
+                <div class="xs-mc-line d-flex align-items-center gap-2">
+                  <span class="xs-mc-sq"></span>
+                  <span class="xs-mc-time">[--:--]</span>
+                  <span class="xs-mc-muted">Никто ничего не пишет.</span>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="mcPingBtn" class="btn btn-outline-light btn-sm">Проверить эфир</button>
+                <button type="button" id="mcWaveBtn" class="btn btn-outline-light btn-sm">Махнуть в пустоту</button>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-5">
+          <div class="col-lg-6 d-flex flex-column gap-4">
             <div class="card border p-4 xs-card">
-              <h2 class="h5 mb-3">Статус сервера</h2>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <h2 class="h5 mb-0">Статус сервера</h2>
+                  <span id="statusLabel" class="small xs-muted">Запускается / проверка...</span>
+                </div>
+                <span id="statusLamp" class="xs-status-lamp is-starting" title="Статус сервера"></span>
+              </div>
+
               <div class="d-flex justify-content-between py-2 border-bottom">
                 <span class="xs-muted">IP-адрес</span>
-                <span>191.217.211.75:20026</span>
+                <span class="font-monospace small">191.217.211.75:20026</span>
               </div>
               <div class="d-flex justify-content-between py-2 border-bottom">
                 <span class="xs-muted">Версия</span>
-                <span id="server-version">Не указана</span>
+                <span id="server-version">26.3</span>
               </div>
               <div class="d-flex justify-content-between pt-2">
                 <span class="xs-muted">Онлайн</span>
-                <span id="online-count">Загрузка...</span>
+                <span id="online-count">0 / 20</span>
+              </div>
+            </div>
+
+            <div class="card border xs-card p-3 flex-grow-1 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span id="mediaBadgeTitle" class="small fw-semibold">Медиа</span>
+                <a id="mediaExternalLink" href="https://www.youtube.com/@TeomaTema" target="_blank" rel="noopener" class="small link-light text-decoration-underline">Открыть на YouTube</a>
+              </div>
+
+              <div id="mediaPlayerBox" class="ratio ratio-16x9 rounded overflow-hidden my-auto bg-dark border border-secondary-subtle">
+                <div class="d-flex align-items-center justify-content-center h-100 small xs-muted p-3 text-center">
+                  Загрузка мини-плеера...
+                </div>
+              </div>
+
+              <div id="mediaCaption" class="small xs-muted mt-2 text-truncate">
+                Загрузка данных медиа...
               </div>
             </div>
           </div>

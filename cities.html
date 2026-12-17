@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Города — Xenoras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
+        <span>Xenoras</span>
+      </a>
+      <button
+        class="navbar-toggler xs-burger border-0 shadow-none"
+        type="button"
+        id="burgerBtn"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Открыть меню"
+      >
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
+      </button>
+      <div class="xs-mobile-nav d-lg-flex align-items-lg-center ms-lg-auto" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto gap-2 gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="cities.html">Города</a></li>
+          <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link" href="play.html">Играть и заявка</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="mb-4">
+        <span class="badge xs-badge mb-2">Поселения и округа</span>
+        <h1 class="h2 fw-bold mb-2">Города Xenoras</h1>
+        <p class="xs-muted mb-0">
+          Крупные поселения, союзы игроков и будущие городские проекты сервера.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border xs-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h2 class="h5 fw-bold mb-0">Каталог городов</h2>
+              <span class="badge xs-badge">В разработке</span>
+            </div>
+            <p class="xs-muted small mb-0">
+              Раздел готов для карточек городов, их истории, скриншотов, координат и правил проживания.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card border xs-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h2 class="h5 fw-bold mb-0">Медиа и обзоры городов</h2>
+              <span class="badge xs-badge">Скоро</span>
+            </div>
+            <p class="xs-muted small mb-0">
+              Сюда же можно будет подтянуть фотообзоры, хроники развития городов и медиа-материалы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-auto small xs-muted">
+    <div class="container">Xenoras</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

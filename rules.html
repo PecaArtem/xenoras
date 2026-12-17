@@ -9,20 +9,31 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
+<nav class="navbar navbar-expand-lg border-bottom sticky-top xs-navbar">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
         <img src="assets/xs-logo.png" alt="Xenoras" class="xs-nav-logo" onerror="this.style.display='none'" />
         <span>Xenoras</span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
+      <button
+        class="navbar-toggler xs-burger border-0 shadow-none"
+        type="button"
+        id="burgerBtn"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Открыть меню"
+      >
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
+        <span class="xs-burger-line"></span>
       </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto gap-2 gap-lg-5">
+      <div class="xs-mobile-nav d-lg-flex align-items-lg-center ms-lg-auto" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto gap-2 gap-lg-4">
           <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
-          <li class="nav-item"><a class="nav-link" href="world.html">Мир и новости</a></li>
-          <li class="nav-item"><a class="nav-link active" href="rules.html">Правила</a></li>
+          <li class="nav-item"><a class="nav-link" href="world.html">Мир</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="cities.html">Города</a></li>
+          <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
           <li class="nav-item"><a class="nav-link" href="play.html">Играть и заявка</a></li>
         </ul>
       </div>
