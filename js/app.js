@@ -78,14 +78,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (payload?.video?.videoId) {
         const vid = payload.video.videoId;
-        const title = payload.video.title || 'Предпоследнее видео';
+        const title = payload.video.title || 'Последнее видео';
         mediaPlayerBox.innerHTML =
           `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(vid)}" ` +
           `title="${escapeAttr(title)}" ` +
           `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ` +
           `referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 
-        if (mediaBadgeTitle) mediaBadgeTitle.textContent = 'Предпоследнее видео';
+        if (mediaBadgeTitle) mediaBadgeTitle.textContent = 'Последнее видео';
         if (mediaExternalLink) {
           mediaExternalLink.href = payload.video.url || `https://www.youtube.com/watch?v=${vid}`;
           mediaExternalLink.textContent = 'Открыть на YouTube';
