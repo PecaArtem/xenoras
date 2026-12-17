@@ -44,7 +44,8 @@ footer {
 .xs-card,
 .accordion-item,
 .accordion-button,
-.form-control {
+.form-control,
+.form-select {
   background-color: var(--xs-surface);
   color: var(--xs-text);
   border-color: var(--xs-border);
@@ -52,6 +53,12 @@ footer {
 
 .xs-card {
   backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.xs-card.is-sent {
+  border-color: rgba(34, 197, 94, 0.65);
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.22);
 }
 
 .accordion-button:not(.collapsed) {
@@ -61,7 +68,8 @@ footer {
 }
 
 .accordion-button:focus,
-.form-control:focus {
+.form-control:focus,
+.form-select:focus {
   border-color: var(--xs-lilac);
   box-shadow: 0 0 0 0.2rem rgba(192, 132, 252, 0.2);
 }
@@ -94,6 +102,31 @@ footer {
 
 .xs-hero .container {
   z-index: 2;
+}
+
+.xs-xeno-head-box {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+}
+
+.xs-xeno-head-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 992px) {
+  .xs-xeno-head-box {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+.xs-xeno-head-fallback {
+  display: none;
+  color: #e9d5ff;
+  letter-spacing: 0.04em;
 }
 
 .xs-avatar-frame {
@@ -324,27 +357,6 @@ footer {
   object-fit: cover;
 }
 
-.xs-xeno-head-box {
-  width: 72px;
-  height: 72px;
-  border-radius: 14px;
-  background: rgba(18, 12, 32, 0.78);
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  flex-shrink: 0;
-}
-
-.xs-xeno-head-img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
-
-.xs-xeno-head-fallback {
-  display: none;
-  color: #e9d5ff;
-  letter-spacing: 0.04em;
-}
-
 .xs-mc-sq {
   display: inline-block;
   width: 10px;
@@ -379,26 +391,31 @@ footer {
   background: rgba(139, 92, 246, 0.45);
 }
 
-#mediaPlayerBox {
-  min-height: 220px;
-  position: relative;
+.xs-zoomable {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
 }
 
-#mediaPlayerBox .xs-play-tri {
-  position: absolute !important;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
+.xs-zoomable:hover {
+  transform: scale(1.01);
 }
 
-#mediaPlayerBox .xs-play-tri:hover {
-  transform: translate(-50%, -50%) scale(1.07);
+#applySubmitBtn.is-sending {
+  opacity: 0.75;
+  cursor: wait;
 }
 
+#applyFeedback.is-animated {
+  animation: xsFadeSlideIn 0.28s ease;
+}
+
+@keyframes xsFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
