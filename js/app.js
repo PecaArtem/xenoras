@@ -124,11 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
       showApplyFeedback('Отправляем заявку...');
 
       try {
-        const response = await fetch('http://92.6.181.239:3000/api/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nickname, name, age, contact, source, about }),
-        });
+              const response = await fetch('/api/apply', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nickname, name, age, contact, source, about }),
+              });
 
         const data = await response.json();
 
