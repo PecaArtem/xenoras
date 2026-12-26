@@ -108,12 +108,17 @@ footer {
   width: 108px;
   height: 108px;
   flex-shrink: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 .xs-xeno-head-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  image-rendering: pixelated;
 }
 
 @media (min-width: 992px) {
@@ -335,21 +340,28 @@ footer {
 .xs-mc-line {
   line-height: 1.5;
   margin-bottom: 0.35rem;
+  word-break: break-word;
 }
 
 .xs-mc-time {
   color: rgba(243, 232, 255, 0.45);
-  margin-right: 0.35rem;
 }
 
 .xs-mc-sender {
   color: #c4b5fd;
   font-weight: 600;
-  margin-right: 0.35rem;
 }
 
 .xs-mc-text {
   color: #f5f3ff;
+}
+
+.xs-mc-muted {
+  color: var(--xs-text-muted);
+}
+
+#mediaPlayerBox iframe {
+  border: 0;
 }
 
 .xs-home-media-img {

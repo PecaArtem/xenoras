@@ -164,33 +164,121 @@ document.addEventListener('DOMContentLoaded', () => {
   const mcPingBtn = document.getElementById('mcPingBtn');
   const mcWaveBtn = document.getElementById('mcWaveBtn');
 
-  const appendMcLine = (sender, text, isMuted = false) => {
-    if (!mcChatLog) return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const row = document.createElement('div');
-    row.className = 'xs-mc-line';
-    row.innerHTML =
-      `<span class="xs-mc-time">[${hh}:${mm}]</span>` +
-      (isMuted
-        ? `<span class="xs-mc-muted">${text}</span>`
-        : `<span class="xs-mc-sender">[${sender}]</span><span class="xs-mc-text">${text}</span>`);
-    mcChatLog.appendChild(row);
-    mcChatLog.scrollTop = mcChatLog.scrollHeight;
-  };
+  if (mcChatLog) {
+    const serverFeedEl = document.createElement('div');
+    serverFeedEl.className = 'xs-mc-server-feed';
+    const userFeedEl = document.createElement('div');
+    userFeedEl.className = 'xs-mc-user-feed';
 
-  if (mcPingBtn) {
-    mcPingBtn.addEventListener('click', () => {
-      appendMcLine('Сервер', 'НИЧЕГО');
-    });
-  }
+    mcChatLog.innerHTML = '';
+    mcChatLog.appendChild(serverFeedEl);
+    mcChatLog.appendChild(userFeedEl);
 
-  if (mcWaveBtn) {
-    mcWaveBtn.addEventListener('click', () => {
-      appendMcLine('Гость', '*машет в пустоту спавна*');
-      appendMcLine('Сервер', 'НИЧЕГО');
-    });
+    const getNowHHMM = () => {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    };
+
+    const createMcLine = ({ time, sender, text, muted = false }) => {
+      const row = document.createElement('div');
+      row.className = 'xs-mc-line d-flex align-items-baseline flex-wrap gap-2';
+
+      const sq = document.createElement('span');
+      sq.className = 'xs-mc-sq';
+      row.appendChild(sq);
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'xs-mc-time';
+      timeEl.textContent = `[${time || getNowHHMM()}]`;
+      row.appendChild(timeEl);
+
+      if (muted) {
+        const textEl = document.createElement('span');
+        textEl.className = 'xs-mc-muted';
+        textEl.textContent = text;
+        row.appendChild(textEl);
+      } else {
+        if (sender) {
+          const senderEl = document.createElement('span');
+          senderEl.className = 'xs-mc-sender';
+          senderEl.textContent = `[${sender}]`;
+          row.appendChild(senderEl);
+        }
+        const textEl = document.createElement('span');
+        textEl.className = 'xs-mc-text';
+        textEl.textContent = text;
+        row.appendChild(textEl);
+      }
+
+      return row;
+    };
+
+    const appendUserLine = (sender, text, muted = false) => {
+      userFeedEl.appendChild(createMcLine({ time: getNowHHMM(), sender, text, muted }));
+      while (userFeedEl.children.length > 20) {
+        userFeedEl.removeChild(userFeedEl.firstChild);
+      }
+      mcChatLog.scrollTop = mcChatLog.scrollHeight;
+    };
+
+    const renderServerMessages = (items) => {
+      serverFeedEl.innerHTML = '';
+      items.forEach((item) => {
+        serverFeedEl.appendChild(createMcLine(item));
+      });
+      mcChatLog.scrollTop = mcChatLog.scrollHeight;
+    };
+
+    let chatInFlight = false;
+    const pollServerChat = async () => {
+      if (chatInFlight) return;
+      chatInFlight = true;
+      try {
+        const res = await fetch('/api/chat');
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data && data.ok) {
+          const messages = Array.isArray(data.messages) ? data.messages : [];
+          if (messages.length > 0) {
+            renderServerMessages(messages);
+          } else {
+            renderServerMessages([
+              { time: getNowHHMM(), sender: 'Сервер', text: 'Никто ничего не пишет.', muted: true },
+            ]);
+          }
+        } else {
+          const reason = (data && data.error) ? data.error : 'Чат сервера временно недоступен.';
+          renderServerMessages([
+            { time: getNowHHMM(), sender: 'Сервер', text: 'Чат временно недоступен', muted: false },
+            { time: getNowHHMM(), text: reason, muted: true },
+          ]);
+        }
+      } catch {
+        renderServerMessages([
+          { time: getNowHHMM(), sender: 'Сервер', text: 'Чат временно недоступен', muted: false },
+          { time: getNowHHMM(), text: 'Не удалось получить ответ от /api/chat.', muted: true },
+        ]);
+      } finally {
+        chatInFlight = false;
+      }
+    };
+
+    pollServerChat();
+    setInterval(pollServerChat, 10000);
+
+    if (mcPingBtn) {
+      mcPingBtn.addEventListener('click', () => {
+        appendUserLine('Сервер', 'НИЧЕГО');
+        pollServerChat();
+      });
+    }
+
+    if (mcWaveBtn) {
+      mcWaveBtn.addEventListener('click', () => {
+        appendUserLine('Гость', '*машет в пустоту спавна*');
+        appendUserLine('Сервер', 'НИЧЕГО');
+      });
+    }
   }
 
   const searchInput = document.getElementById('ruleSearch');
